@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Pesan Tiket | wisataku.id</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="banner-modern">
+    <div class="banner-overlay">
+        <h1>Form Pemesanan Tiket Wisata</h1>
+        <p>Lengkapi data di bawah untuk melakukan pemesanan tiket</p>
+    </div>
+</header>
+
+<nav>
+    <a href="index.html">Beranda</a>
+    <a href="wisata.html">Wisata</a>
+    <a href="gallery.html">Galeri</a>
+    <a href="pesan.html">Pesan Tiket</a>
+    <a href="tentang.html">Tentang</a>
+</nav>
+
+<section class="content">
+
+    <div class="form-container">
+        <h2>Data Pemesan</h2>
+
+        <form class="form" onsubmit="return validasiForm()">
+
+            <!-- DATA DIRI -->
+            <label>Nama Lengkap <span style="color:red">*</span></label>
+            <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+
+            <label>Email <span style="color:red">*</span></label>
+            <input type="email" id="email" placeholder="contoh@email.com">
+
+            <label>Nomor Telepon <span style="color:red">*</span></label>
+            <input type="tel" id="telepon" placeholder="08xxxxxxxxxx">
+
+            <label>Alamat Domisili</label>
+            <textarea id="alamat" rows="3" placeholder="Masukkan alamat lengkap"></textarea>
+
+            <!-- DETAIL PEMESANAN -->
+            <h3>Detail Pemesanan</h3>
+
+            <label>Destinasi Wisata <span style="color:red">*</span></label>
+            <select id="wisata">
+                <option value="">-- Pilih Destinasi Wisata --</option>
+                <option>Pantai Sawarna</option>
+                <option>Curug Leuwi Hejo</option>
+                <option>Kampung Baduy</option>
+                <option>Gunung Bromo</option>
+                <option>Danau Toba</option>
+                <option>Desa Wisata Penglipuran</option>
+                <option>Raja Ampat</option>
+                <option>Kawah Ijen</option>
+                <option>Pulau Derawan</option>
+            </select>
+
+            <label>Tanggal Kunjungan <span style="color:red">*</span></label>
+            <input type="date" id="tanggal">
+
+            <label>Jumlah Tiket <span style="color:red">*</span></label>
+            <input type="number" id="jumlah" min="1" placeholder="Contoh: 2">
+
+            <label>Metode Pembayaran <span style="color:red">*</span></label>
+            <select id="pembayaran">
+                <option value="">-- Pilih Metode Pembayaran --</option>
+                <option>Transfer Bank</option>
+                <option>E-Wallet (OVO, DANA, GoPay)</option>
+                <option>QRIS</option>
+            </select>
+
+            <label>Catatan Tambahan</label>
+            <textarea rows="3" placeholder="Catatan khusus (opsional)"></textarea>
+
+            <button type="submit" class="btn-submit">
+                Konfirmasi Pemesanan
+            </button>
+
+        </form>
+    </div>
+
+</section>
+
+<footer>
+    <p>© 2026 | IlharSena – 251011700313 – 01SIFP005</p>
+</footer>
+
+<script>
+function validasiForm() {
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+    let telepon = document.getElementById("telepon").value;
+    let wisata = document.getElementById("wisata").value;
+    let tanggal = document.getElementById("tanggal").value;
+    let jumlah = document.getElementById("jumlah").value;
+    let pembayaran = document.getElementById("pembayaran").value;
+
+    if (
+        nama === "" ||
+        email === "" ||
+        telepon === "" ||
+        wisata === "" ||
+        tanggal === "" ||
+        jumlah === "" ||
+        pembayaran === ""
+    ) {
+        alert("Mohon lengkapi seluruh data yang wajib diisi!");
+        return false;
+    }
+
+    alert(
+        "Pemesanan berhasil!\n\n" +
+        "Nama: " + nama + "\n" +
+        "Wisata: " + wisata + "\n" +
+        "Tanggal: " + tanggal + "\n" +
+        "Jumlah Tiket: " + jumlah + "\n\n" +
+        "Terima kasih telah menggunakan wisataku.id"
+    );
+
+    return true;
+}
+</script>
+
+<script>
+/* Auto isi destinasi dari halaman wisata */
+window.onload = function () {
+    const params = new URLSearchParams(window.location.search);
+    const wisataParam = params.get("wisata");
+
+    if (wisataParam) {
+        const selectWisata = document.getElementById("wisata");
+
+        for (let i = 0; i < selectWisata.options.length; i++) {
+            if (selectWisata.options[i].text === wisataParam) {
+                selectWisata.selectedIndex = i;
+                break;
+            }
+        }
+    }
+};
+</script>
+
+
+
+</body>
+</html>
